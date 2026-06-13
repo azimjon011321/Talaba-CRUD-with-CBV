@@ -1,0 +1,20 @@
+<h1>Talabalar ro'yxati</h1>
+
+<a href="{% url 'create' %}">Talaba qo'shish</a>
+
+<ul>
+    {% for talaba in talabalar %}
+        <li>
+            {{ talaba.ism }} {{ talaba.familiya }}
+            - {{ talaba.guruh }}
+
+            <a href="{% url 'update' talaba.pk %}">
+                Tahrir
+            </a>
+
+            <a href="{% url 'delete' talaba.pk %}">
+                O'chirish
+            </a>
+        </li>
+    {% endfor %}
+</ul>
